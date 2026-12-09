@@ -5,7 +5,6 @@ header {
   position: sticky;
   top: 0;
   z-index: 100;
-  padding-inline: 5.5rem;
   padding-block-start: 0.75rem;
   align-items: center;
 
@@ -17,6 +16,61 @@ header {
 
     span {
       color: white;
+    }
+  }
+}
+
+main {
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 5.5rem;
+
+    .spacer {
+      width: 0.125rem;
+      height: 1.5rem;
+      background-color: #787878;
+      font-size: 0;
+      margin-inline: 1rem;
+      /* hides the "|" text if it's still in the markup */
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-evenly;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .settings {
+      display: flex;
+      justify-content: space-evenly;
+
+      .flex-button {
+        display: flex;
+        justify-content: space-evenly;
+
+        .settings-btn {
+          margin-inline-start: 1rem;
+          margin-block: 0rem;
+          padding: 0.25rem 0.65rem;
+          border-color: #79797b;
+          border-style: solid;
+          border-width: 0.0525rem;
+          border-radius: 0.5rem;
+        }
+
+        .settings-btn:hover {
+          outline: solid;
+          outline-color: #408530;
+        }
+
+        align-items: center;
+      }
+
+
+
+      align-items: center;
     }
   }
 }

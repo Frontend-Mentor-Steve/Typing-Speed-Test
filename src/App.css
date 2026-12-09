@@ -7,10 +7,13 @@
 
 * {
   box-sizing: border-box;
+  /* This is inclusive of the elements in the page so when you 
+   * when you use padding-inline, it added padding to every elememt*/
 }
 
 html {
   background-color: #161616;
   color: white;
   font-family: "sora-variable", 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  padding-inline: 5.5rem;
 }
