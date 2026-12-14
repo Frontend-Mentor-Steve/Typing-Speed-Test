@@ -30,7 +30,9 @@ function SettingsButton({ label, isActive, onSelect }) {
   );
 }
 
-function Main() {
+
+
+function TopBar() {
   const [wpm, setwpm] = useState(0)
   const [percentage, setpercentage] = useState(100)
   const [timepassed, settimepassed] = useState(0)
@@ -85,49 +87,46 @@ function Main() {
 
   return (
     <>
-      <main>
-        <section className="top-bar">
-          <div className="stats">
-            <p>WPM: <span>{wpm}</span></p>
-            <p className="spacer">|</p>
-            <p>Accuracy: <span>{percentage}%</span></p>
-            <p className="spacer">|</p>
-            <p>Time: <span>{format()}</span></p>
+      <section className="top-bar">
+        <div className="stats">
+          <p>WPM: <span>{wpm}</span></p>
+          <p className="spacer">|</p>
+          <p>Accuracy: <span>{percentage}%</span></p>
+          <p className="spacer">|</p>
+          <p>Time: <span>{format()}</span></p>
+        </div>
+        <div className="settings">
+          <div className="flex-button">
+            <p>Difficulty: </p>
+            {
+              difficulties.map((d) => (
+                <SettingsButton
+                  key={d}
+                  label={d}
+                  isActive={difficulty === d}
+                  onSelect={() => onSelect(d, mode)}>
+                </SettingsButton>
+              ))
+              // Remeber to always use () not {} in arrow functions
+            }
           </div>
-          <div className="settings">
-            <div className="flex-button">
-              <p>Difficulty: </p>
-              {
-                difficulties.map((d) => (
-                  <SettingsButton
-                    key={d}
-                    label={d}
-                    isActive={difficulty === d}
-                    onSelect={() => onSelect(d, mode)}>
-                  </SettingsButton>
-                ))
-                // Remeber to always use () not {} in arrow functions
-              }
-            </div>
-            <p className="spacer">|</p>
-            <div className="flex-button">
-              <p>Mode: </p>
-              {
-                modes.map((m) => (
-                  <SettingsButton
-                    key={m}
-                    label={m}
-                    isActive={mode === m}
-                    onSelect={() => onSelect(difficulty, m)}>
-                  </SettingsButton>
-                ))
-                // Remeber to always use () not {} in arrow functions
-              }
-            </div>
+          <p className="spacer">|</p>
+          <div className="flex-button">
+            <p>Mode: </p>
+            {
+              modes.map((m) => (
+                <SettingsButton
+                  key={m}
+                  label={m}
+                  isActive={mode === m}
+                  onSelect={() => onSelect(difficulty, m)}>
+                </SettingsButton>
+              ))
+              // Remeber to always use () not {} in arrow functions
+            }
           </div>
-        </section>
-        <hr />
-      </main>
+        </div>
+      </section>
     </>
   )
 }
@@ -136,7 +135,10 @@ export default function TypingPage() {
   return (
     <>
       <Navigation></Navigation>
-      <Main></Main>
+      <main>
+        <TopBar></TopBar>
+        <hr />
+      </main>
     </>
   )
 }
