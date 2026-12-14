@@ -70,7 +70,51 @@ main {
         align-items: center;
       }
 
+      align-items: center;
+    }
+  }
 
+  .text-stuff {
+    position: relative;
+
+    .typed-text {
+      filter: blur(10px);
+      align-items: center;
+      font-size: 2.25rem;
+      line-height: 3rem;
+    }
+
+    .overlay {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      inset: 0;
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+
+      button {
+        width: 12rem;
+        height: 3.25rem;
+        font-size: 1.125rem;
+        border-radius: 1rem;
+        background-color: #167cfd;
+        border-width: 0;
+        color: #ffffff;
+        font-family: "sora-variable", 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      }
+
+      button:hover {
+        outline: solid;
+        outline-color: #4295de;
+        outline-width: 0.125rem;
+        outline-offset: 0.125rem;
+      }
+
+      button:active {
+        background-color: #4ba5ff;
+        outline-width: 0;
+      }
 
       align-items: center;
     }

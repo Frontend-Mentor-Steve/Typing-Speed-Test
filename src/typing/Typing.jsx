@@ -30,8 +30,6 @@ function SettingsButton({ label, isActive, onSelect }) {
   );
 }
 
-
-
 function TopBar() {
   const [wpm, setwpm] = useState(0)
   const [percentage, setpercentage] = useState(100)
@@ -131,6 +129,32 @@ function TopBar() {
   )
 }
 
+function TextStuff() {
+  return (
+    <>
+      <section className="text-stuff">
+        <p className="typed-text">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          Vivamus lacinia odio vitae vestibulum vestibulum. Cras venenatis
+          euismod malesuada. Nullam ac erat ante. Sed vel justo ut sapien
+          elementum tristique. Fusce nec tellus sed augue semper porta.
+          Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent
+          taciti sociosqu ad litora torquent per conubia nostra, per inceptos
+          himenaeos. Curabitur sodales ligula in libero. Sed dignissim
+          lacinia nunc. Curabitur tortor. Pellentesque nibh. Aenean quam.
+          In scelerisque sem at dolor. Maecenas mattis. Sed convallis tristique
+          sem. Proin ut ligula vel nunc egestas porttitor. Morbi lectus
+          risus, iaculis vel, suscipit quis, luctus non, massa. Fusce.
+        </p>
+        <section className="overlay">
+          <button>Start Typing Test</button>
+          <p>Or click the text and start typing</p>
+        </section>
+      </section>
+    </>
+  )
+}
+
 export default function TypingPage() {
   return (
     <>
@@ -138,6 +162,7 @@ export default function TypingPage() {
       <main>
         <TopBar></TopBar>
         <hr />
+        <TextStuff></TextStuff>
       </main>
     </>
   )
