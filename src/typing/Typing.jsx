@@ -18,6 +18,18 @@ function Navigation() {
   )
 }
 
+function SettingsButton({ label, isActive, onSelect }) {
+  return (
+    <p
+      className="settings-btn"
+      onClick={onSelect}
+      style={{ color: isActive == false ? "#ffffff" : "#4295de", }}
+    >
+      {label}
+    </p>
+  );
+}
+
 function Main() {
   const [wpm, setwpm] = useState(0)
   const [percentage, setpercentage] = useState(100)
@@ -25,6 +37,12 @@ function Main() {
   const interval = useRef(null)
   const [paused, setpaused] = useState(true)
   const start = useRef(0)
+
+  const [selected, setselected] = useState(true)
+  const difficulties = ["Easy", "Medium", "Hard"];
+  const modes = ["Timed(60s)", "Passage"];
+  const [difficulty, setDifficulty] = useState("Easy");
+  const [mode, setMode] = useState("Timed(60s)");
 
   const handleKeyDown = (event) => {
     if (event.key === 'Escape') {
@@ -34,6 +52,11 @@ function Main() {
       // Add your logic here (e.g., close modal, reset test)
     }
   };
+
+  const onSelect = (diff, mode, e) => {
+    setDifficulty(diff)
+    setMode(mode)
+  }
 
   useEffect(() => {
     window.addEventListener('keydown', handleKeyDown);
@@ -74,15 +97,32 @@ function Main() {
           <div className="settings">
             <div className="flex-button">
               <p>Difficulty: </p>
-              <p className="settings-btn">Easy</p>
-              <p className="settings-btn">Medium</p>
-              <p className="settings-btn">Hard</p>
+              {
+                difficulties.map((d) => (
+                  <SettingsButton
+                    key={d}
+                    label={d}
+                    isActive={difficulty === d}
+                    onSelect={() => onSelect(d, mode)}>
+                  </SettingsButton>
+                ))
+                // Remeber to always use () not {} in arrow functions
+              }
             </div>
             <p className="spacer">|</p>
             <div className="flex-button">
               <p>Mode: </p>
-              <p className="settings-btn">Timed(60s)</p>
-              <p className="settings-btn">Passage</p>
+              {
+                modes.map((m) => (
+                  <SettingsButton
+                    key={m}
+                    label={m}
+                    isActive={mode === m}
+                    onSelect={() => onSelect(difficulty, m)}>
+                  </SettingsButton>
+                ))
+                // Remeber to always use () not {} in arrow functions
+              }
             </div>
           </div>
         </section>

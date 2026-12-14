@@ -62,7 +62,9 @@ main {
 
         .settings-btn:hover {
           outline: solid;
-          outline-color: #408530;
+          outline-color: #4295de;
+          outline-width: 0.125rem;
+          outline-offset: 0.125rem;
         }
 
         align-items: center;
