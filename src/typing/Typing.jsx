@@ -54,15 +54,14 @@ function TopBar() {
   };
 
   const onSelect = (diff, mode, e) => {
-    setDifficulty(diff)
-    setMode(mode)
+    setDifficulty(d => (diff))
+    setMode(m => (mode))
   }
 
   useEffect(() => {
     window.addEventListener('keydown', handleKeyDown);
 
     if (!paused) {
-      start.current = Date.now() - timepassed
       interval.current = setInterval(() => {
         settimepassed(t => (Date.now() - start.current))
       }, 10)
@@ -76,6 +75,11 @@ function TopBar() {
       // issues to the page
     };
   }, [paused])
+
+  const settart = (e) => {
+    start.current = Date.now() - timepassed
+    setpaused(p => (!paused))
+  }
 
   const format = () => {
     const min = Math.floor(timepassed / (1000 * 60) % 60)
@@ -133,7 +137,7 @@ function TextStuff() {
   return (
     <>
       <section className="text-stuff">
-        <p className="typed-text">
+        <p className={`typed-text ${paused ? "" : "active"}`}>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit.
           Vivamus lacinia odio vitae vestibulum vestibulum. Cras venenatis
           euismod malesuada. Nullam ac erat ante. Sed vel justo ut sapien
@@ -146,10 +150,14 @@ function TextStuff() {
           sem. Proin ut ligula vel nunc egestas porttitor. Morbi lectus
           risus, iaculis vel, suscipit quis, luctus non, massa. Fusce.
         </p>
-        <section className="overlay">
-          <button>Start Typing Test</button>
-          <p>Or click the text and start typing</p>
-        </section>
+        {/* don't change the style of React in queryselector  */}
+        {
+          paused &&
+          <section className="overlay">
+            <button>Start Typing Test</button>
+            <p>Or click the text and start typing</p>
+          </section>
+        }
       </section>
     </>
   )
