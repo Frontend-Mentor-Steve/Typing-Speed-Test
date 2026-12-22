@@ -124,8 +124,8 @@ export default function TypingPage() {
   const [percentage, setpercentage] = useState(100)
   const [timepassed, settimepassed] = useState(0)
   const interval = useRef(null)
-  const [paused, setpaused] = useState(true)
-  const start = useRef(0)
+  const [paused, setpaused] = useState(false)
+  const start = useRef(Date.now())
 
   const [selected, setselected] = useState(true)
 
@@ -144,7 +144,7 @@ export default function TypingPage() {
     if (!paused) {
       interval.current = setInterval(() => {
         settimepassed(t => (Date.now() - start.current))
-      }, 10)
+      }, 1000)
       // Attach the event listener
     }
     // Clean up the event listener on component unmount
