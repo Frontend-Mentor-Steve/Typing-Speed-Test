@@ -84,6 +84,10 @@ main {
       line-height: 3rem;
     }
 
+    .typed-text.active {
+      filter: blur(0px);
+    }
+
     .overlay {
       position: absolute;
       display: flex;
