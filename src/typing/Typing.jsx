@@ -127,13 +127,13 @@ export default function TypingPage() {
   const [paused, setpaused] = useState(false)
   const start = useRef(Date.now())
 
-  const [selected, setselected] = useState(true)
 
   const handleKeyDown = (event) => {
     if (event.key === 'Escape') {
       console.log('Escape key was pressed!');
       console.log(paused)
       setpaused(p => (!paused))
+      start.current = Date.now() - timepassed
       // Add your logic here (e.g., close modal, reset test)
     }
   };
